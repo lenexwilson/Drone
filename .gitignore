@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Distributions / packaging
+dist/
+build/
+*.egg-info/
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Local configuration
+.env
+.env.local
+
+# ML models (too large for GitHub standard)
+*.h5
+*.onnx
+*.weights
+*.pkl
+
+# Datasets
+PlantVillage/
+dataset/
+Test_Images/
+captured_images/
+
+# Logs and debug
+*.log
+debug_log.txt
+debug_output.txt
+latest_result.json

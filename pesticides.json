@@ -1,0 +1,74 @@
+{
+    "Early_Blight": {
+        "treatment": "Use fungicides containing chlorothalonil or copper. Remove infected leaves immediately.",
+        "future_risk": "⚠️ HIGH RISK: Can spread to tubers, causing dry rot. Yield reduction of 20-30% expected if untreated."
+    },
+    "Late_Blight": {
+        "treatment": "Apply metalaxyl or mancozeb. Destroy all infected plants to prevent rapid spread.",
+        "future_risk": "🚨 CRITICAL RISK: Entire crop failure possible within days. Spreads rapidly in wet weather."
+    },
+    "Healthy": {
+        "treatment": "No treatment needed. Maintain regular watering.",
+        "future_risk": "✅ LOW RISK: Continue monitoring for dark spots or yellowing."
+    },
+    "Potato___Early_blight": {
+        "treatment": "Use fungicides containing chlorothalonil or copper. Remove infected leaves immediately.",
+        "future_risk": "⚠️ HIGH RISK: Can spread to tubers, causing dry rot."
+    },
+    "Potato___Late_blight": {
+        "treatment": "Apply metalaxyl or mancozeb. Destroy all infected plants to prevent rapid spread.",
+        "future_risk": "🚨 CRITICAL RISK: Entire crop failure possible within days."
+    },
+    "Potato___healthy": {
+        "treatment": "No treatment needed. Maintain regular watering.",
+        "future_risk": "✅ LOW RISK: Continue monitoring."
+    },
+    "Tomato_Bacterial_spot": {
+        "treatment": "Use copper-based bactericides. Remove infected leaves. Avoid overhead watering.",
+        "future_risk": "⚠️ HIGH RISK: Can cause fruit spots and leaf drop, reducing yield."
+    },
+    "Tomato_Early_blight": {
+        "treatment": "Use proper fungicides (Monitor). Space plants to improve airflow.",
+        "future_risk": "⚠️ MODERATE RISK: Fruit sunscald possible due to defoliation."
+    },
+    "Tomato_Late_blight": {
+        "treatment": "Remove infected plants immediately. Use copper-based fungicides.",
+        "future_risk": "🚨 CRITICAL RISK: Can destroy entire crop rapidly in cool, wet weather."
+    },
+    "Tomato_Leaf_Mold": {
+        "treatment": "Improve air circulation. Apply fungicides like chlorothalonil.",
+        "future_risk": "⚠️ MODERATE RISK: Reduces yield in greenhouse or humid conditions."
+    },
+    "Tomato_Septoria_leaf_spot": {
+        "treatment": "Remove lower infected leaves. Apply fungicides. Rotate crops.",
+        "future_risk": "⚠️ HIGH RISK: Severe defoliation leading to sunscald and yield loss."
+    },
+    "Tomato_Spider_mites_Two_spotted_spider_mite": {
+        "treatment": "Use miticides or insecticidal soap. Increase humidity if possible.",
+        "future_risk": "⚠️ HIGH RISK: Rapid population growth can kill plants quickly."
+    },
+    "Tomato__Target_Spot": {
+        "treatment": "Apply chlorothalonil or mancozeb. Improve air circulation.",
+        "future_risk": "⚠️ MODERATE RISK: Fruit lesions may make them unmarketable."
+    },
+    "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+        "treatment": "Control whiteflies with insecticides or nets. Remove infected plants.",
+        "future_risk": "🚨 HIGH RISK: Severe stunting and yield loss. Incurable."
+    },
+    "Tomato__Tomato_mosaic_virus": {
+        "treatment": "Remove and destroy infected plants. Wash hands/tools (tobacco usage transmits it).",
+        "future_risk": "⚠️ HIGH RISK: Stunted growth and mottled fruit."
+    },
+    "Tomato_healthy": {
+        "treatment": "Maintain good care. Water at base.",
+        "future_risk": "✅ LOW RISK."
+    },
+    "Pepper__bell___Bacterial_spot": {
+        "treatment": "Use copper sprays. Remove infected plant parts.",
+        "future_risk": "⚠️ HIGH RISK: Can cause severe defoliation and fruit spots."
+    },
+    "Pepper__bell___healthy": {
+        "treatment": "Keep monitoring.",
+        "future_risk": "✅ LOW RISK."
+    }
+}

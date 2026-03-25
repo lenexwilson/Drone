@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Pest Detection Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .status {
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+
+        #preview-img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 5px;
+            border: 2px solid #ecf0f1;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e8f8f5;
+            border-radius: 8px;
+            border-left: 5px solid #1abc9c;
+            text-align: left;
+        }
+
+        .pest-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .confidence {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        .treatment {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #2980b9;
+        }
+
+        .loading {
+            color: #bdc3c7;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🚁 Drone Image Analysis</h1>
+
+        <!-- Upload Section -->
+        <div style="margin-bottom: 20px; padding: 10px; background: #ecf0f1; border-radius: 5px;">
+            <input type="file" id="fileInput" accept="image/*">
+            <button onclick="uploadImage()"
+                style="padding: 5px 10px; background: #3498db; color: white; border: none; border-radius: 3px; cursor: pointer;">Upload
+                & Analyze</button>
+        </div>
+
+        <div class="status">Waiting for new images...</div>
+
+        <img id="preview-img" src="" alt="Latest Capture" style="display:none;">
+
+        <div id="result-container" class="result-box" style="display:none;">
+            <div>Detected: <span id="pest-name" class="pest-name">...</span> <span id="confidence"
+                    class="confidence"></span></div>
+            <div class="treatment">💊 Recommendation: <span id="treatment">...</span></div>
+            <div class="prognosis" style="margin-top: 10px; color: #d35400; font-weight: bold;">🔮 Future Risk: <span
+                    id="prognosis">...</span></div>
+        </div>
+
+        <div id="loading-msg" class="loading">No data received yet.</div>
+    </div>
+
+    <script>
+        let lastImage = "";
+
+        function updateDashboard() {
+            fetch('/data')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.image && data.image !== lastImage) {
+                        lastImage = data.image;
+
+                        // Update Image
+                        const img = document.getElementById('preview-img');
+                        img.src = "/images/" + data.image + "?t=" + new Date().getTime(); // Prevent caching
+                        img.style.display = "block";
+
+                        // Update Text
+                        document.getElementById('pest-name').innerText = data.prediction;
+                        document.getElementById('confidence').innerText = "(" + data.confidence + "%)";
+                        document.getElementById('treatment').innerText = data.recommendation;
+                        document.getElementById('prognosis').innerText = data.prognosis || "Analyzing...";
+
+                        // Show Results
+                        document.getElementById('result-container').style.display = "block";
+                        document.getElementById('loading-msg').style.display = "none";
+                        document.querySelector('.status').innerText = "✅ New Analysis Received!";
+
+                        // Flash Effect
+                        document.body.style.backgroundColor = "#dcedc8";
+                        setTimeout(() => { document.body.style.backgroundColor = "#f4f4f9"; }, 500);
+                    }
+                })
+                .catch(err => console.error("Error fetching data:", err));
+        }
+
+        // Poll every 2 seconds
+        setInterval(updateDashboard, 2000);
+        updateDashboard();
+
+        function uploadImage() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            if (!file) {
+                alert("Please select a file first!");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            document.querySelector('.status').innerText = "⏳ Uploading & Analyzing...";
+
+            fetch('/upload', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert("Error: " + data.error);
+                    } else {
+                        document.querySelector('.status').innerText = "✅ Analysis Complete (Manual Upload)";
+                        updateDashboard(); // Refresh UI
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("Upload failed.");
+                });
+        }
+    </script>
+
+</body>
+
+</html>
